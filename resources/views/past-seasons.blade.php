@@ -17,7 +17,7 @@
     ])->sort(fn ($a, $b) => [$b['total'], $b['champion'], $b['latest']] <=> [$a['total'], $a['champion'], $a['latest']])->values();
 @endphp
 
-<x-layouts.public title="Past Seasons" description="Champions and runners-up from every past season of Hit the Grounds, from 2015 to 2025, with an all-time leaderboard.">
+<x-layouts.public title="Past Seasons" description="Champions and runners-up from every past season of Hit the Grounds, from 2015 to 2026, with an all-time leaderboard.">
     {{-- Title --}}
     <section class="bg-base-100">
         <x-PageContainer class="!pb-6">
@@ -43,6 +43,33 @@
     <section class="bg-base-100">
         <x-PageContainer class="!pt-10">
             <x-SeasonsStage />
+        </x-PageContainer>
+    </section>
+
+    {{-- Individual award winners of the newest season --}}
+    <section class="bg-[#17120E] text-base-100">
+        <x-PageContainer>
+            <div class="mb-10 text-center" data-aos="fade-up">
+                <p class="text-sm font-bold uppercase tracking-[0.22em] text-primary">{{ array_key_first($seasons) }} awards</p>
+                <h2 class="mt-3 font-heading text-[clamp(2.2rem,5vw,3.6rem)]">The standout players</h2>
+            </div>
+            <div class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+                @foreach (config('seasons.awards') as $i => [$award, $img, $player, $company, $tint])
+                    @php [$logo, $dark] = $logos[$company] + [1 => false]; @endphp
+                    <article class="aw-card aw-still group flex flex-col items-center rounded-[1.25rem] border border-white/10 p-3 text-center sm:rounded-[1.75rem] sm:p-6"
+                             style="background: radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, {{ $tint }} 35%, transparent), transparent 70%), #211A14" data-aos="fade-up" data-aos-delay="{{ ($i % 3) * 80 }}">
+                        <div class="relative flex h-28 w-full items-center justify-center sm:h-44">
+                            <span class="aw-glow absolute size-24 rounded-full blur-3xl sm:size-40" style="background: {{ $tint }}" aria-hidden="true"></span>
+                            <img src="/award/{{ $img }}.avif" alt="{{ $award }} trophy" loading="lazy" class="aw-float aw-tilt relative h-full w-auto max-w-full object-contain drop-shadow-[0_18px_18px_rgb(0_0_0_/_.5)] transition-transform duration-500 group-hover:scale-110" style="animation-delay: -{{ $i }}s">
+                        </div>
+                        <p class="mt-3 text-[10px] font-bold uppercase leading-tight tracking-[0.14em] sm:mt-4 sm:text-xs sm:tracking-[0.18em]" style="color: {{ $tint }}">{{ $award }}</p>
+                        <h3 class="mt-1 font-heading text-base leading-tight sm:text-3xl">{{ $player }}</h3>
+                        <span class="mt-3 inline-flex max-w-full items-center gap-2 rounded-full bg-white/5 py-1 pl-1 pr-3 text-xs sm:mt-4 sm:gap-3 sm:py-1.5 sm:pl-2 sm:pr-4 sm:text-sm font-semibold text-base-100/80">
+                            <span class="grid h-6 w-11 shrink-0 place-items-center rounded-full px-1.5 sm:h-8 sm:w-14 sm:px-2 {{ $dark ? 'bg-[#1F2A44]' : 'bg-[#FBFAF6]' }}"><img src="{{ $logo }}" alt="" class="max-h-5 w-auto max-w-full object-contain" loading="lazy"></span>{{ $company }}
+                        </span>
+                    </article>
+                @endforeach
+            </div>
         </x-PageContainer>
     </section>
 

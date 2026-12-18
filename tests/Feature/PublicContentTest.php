@@ -30,9 +30,9 @@ class PublicContentTest extends TestCase
 
     public function test_past_seasons_lists_every_season_with_champions_and_runners_up(): void
     {
-        $this->get(route('seasons'))->assertOk()->assertSeeInOrder(['2025', '2024', '2019', '2018', '2015']);
+        $this->get(route('seasons'))->assertOk()->assertSeeInOrder(['2026', '2025', '2024', '2019', '2018', '2015']);
 
-        foreach (['GTN', 'Synopsys', 'Codegen', 'Virtusa', 'SimCentric Technologies', 'DirectFN', '99X', 'WSO2'] as $company) {
+        foreach (['GTN', 'Synopsys', 'Codegen', 'Virtusa', 'SimCentric Technologies', 'DirectFN', '99X', 'WSO2', 'Axonect'] as $company) {
             $this->get(route('seasons'))->assertSee($company);
         }
     }
@@ -41,8 +41,8 @@ class PublicContentTest extends TestCase
     {
         $html = $this->get(route('seasons'))->getContent();
 
-        // Synopsys (2024 champion, 2025 runner-up) and Virtusa (2015 runner-up, 2019 champion) have two each
-        $this->assertSame(2, preg_match_all('/data-count="2"/', $html));
+        // GTN (2025, 2026 champion), Synopsys (2024 champion, 2025 runner-up) and Virtusa (2015 runner-up, 2019 champion) have two each
+        $this->assertSame(3, preg_match_all('/data-count="2"/', $html));
         $this->assertSame(6, preg_match_all('/data-count="1"/', $html));
         $this->assertStringContainsString('Who keeps making the podium', $html);
         $this->assertStringNotContainsString('Full circle', $html);
@@ -51,7 +51,7 @@ class PublicContentTest extends TestCase
 
     public function test_every_past_season_logo_exists(): void
     {
-        foreach (['gtn', 'synopsys', 'virtusa', 'simcentric', 'directfn', '99x', 'wso2'] as $logo) {
+        foreach (['gtn', 'synopsys', 'virtusa', 'simcentric', 'directfn', '99x', 'wso2', 'axonect'] as $logo) {
             $this->assertFileExists(public_path("images/rankings/{$logo}.avif"));
         }
         $this->assertFileExists(public_path('partner/codegen.avif'));

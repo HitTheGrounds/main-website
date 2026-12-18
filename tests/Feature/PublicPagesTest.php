@@ -121,7 +121,7 @@ class PublicPagesTest extends TestCase
         $response = $this->get(route('seasons'));
 
         $response->assertOk();
-        $response->assertSee(['Past', 'Seasons', 'GTN', 'Synopsys', 'Codegen', 'Virtusa', 'SimCentric Technologies', 'DirectFN', '99X', 'WSO2', 'Axonect', '2026', '2025', '2015', 'Dilan Prasanjith', 'Malinda Rathnayaka']);
+        $response->assertSee(['Past', 'Seasons', 'GTN', 'Synopsys', 'Codegen', 'Virtusa', 'SimCentric Technologies', 'DirectFN', '99X', 'WSO2', 'Axonect', '2026', '2025', '2015', 'Dilan Prasanjith', 'Malinda Rathnayaka', 'Thanya Sihansiri', 'Nimesha Kumara']);
     }
 
     public function test_there_is_no_past_rankings_route(): void

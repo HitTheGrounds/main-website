@@ -53,11 +53,11 @@
                 <p class="text-sm font-bold uppercase tracking-[0.22em] text-primary">{{ array_key_first($seasons) }} awards</p>
                 <h2 class="mt-3 font-heading text-[clamp(2.2rem,5vw,3.6rem)]">The standout players</h2>
             </div>
-            <div class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+            <div class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
                 @foreach (config('seasons.awards') as $i => [$award, $img, $player, $company, $tint])
                     @php [$logo, $dark] = $logos[$company] + [1 => false]; @endphp
                     <article class="aw-card aw-still group flex flex-col items-center rounded-[1.25rem] border border-white/10 p-3 text-center sm:rounded-[1.75rem] sm:p-6"
-                             style="background: radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, {{ $tint }} 35%, transparent), transparent 70%), #211A14" data-aos="fade-up" data-aos-delay="{{ ($i % 3) * 80 }}">
+                             style="background: radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, {{ $tint }} 35%, transparent), transparent 70%), #211A14" data-aos="fade-up" data-aos-delay="{{ ($i % 4) * 80 }}">
                         <div class="relative flex h-28 w-full items-center justify-center sm:h-44">
                             <span class="aw-glow absolute size-24 rounded-full blur-3xl sm:size-40" style="background: {{ $tint }}" aria-hidden="true"></span>
                             <img src="/award/{{ $img }}.avif" alt="{{ $award }} trophy" loading="lazy" class="aw-float aw-tilt relative h-full w-auto max-w-full object-contain drop-shadow-[0_18px_18px_rgb(0_0_0_/_.5)] transition-transform duration-500 group-hover:scale-110" style="animation-delay: -{{ $i }}s">

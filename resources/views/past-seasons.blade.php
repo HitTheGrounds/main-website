@@ -88,7 +88,7 @@
                 </div>
 
                 @foreach ($board as $i => $row)
-                    <div class="ps-row grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 border-b border-white/[.07] px-4 py-5 last:border-b-0 sm:px-6 md:grid-cols-[3.5rem_minmax(0,1.3fr)_minmax(0,1.5fr)_5.5rem]" style="--i: {{ $i }}">
+                    <div class="ps-row grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 border-b border-white/[.07] px-4 py-4 last:border-b-0 sm:px-6 md:grid-cols-[3.5rem_minmax(0,1.3fr)_minmax(0,1.5fr)_5.5rem]" style="--i: {{ $i }}">
                         <span class="font-heading text-2xl text-primary sm:text-3xl">{{ $i + 1 }}</span>
 
                         <div class="flex min-w-0 items-center gap-3">
@@ -98,13 +98,13 @@
                             <span class="min-w-0 font-heading text-lg leading-tight sm:text-xl">{{ $row['team'] }}</span>
                         </div>
 
-                        <span class="order-last col-span-3 flex items-center md:order-none md:col-span-1" aria-hidden="true">
+                        <span class="order-last col-span-2 col-start-2 -mt-1 flex items-center md:order-none md:col-span-1 md:col-start-auto md:mt-0" aria-hidden="true">
                             @php
                                 $groups = intdiv($row['total'], 5);
                                 $rest = $row['total'] % 5;
                                 $n = 0;
                             @endphp
-                            <svg class="ps-tally h-12 w-full max-w-[17rem]" preserveAspectRatio="xMinYMid meet" viewBox="0 0 {{ max(1, $groups) * 66 + ($rest ? $rest * 13 + 8 : 0) + 4 }} 56" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+                            <svg class="ps-tally h-6 w-full max-w-[17rem] sm:h-8 md:h-12" preserveAspectRatio="xMinYMid meet" viewBox="0 0 {{ max(1, $groups) * 66 + ($rest ? $rest * 13 + 8 : 0) + 4 }} 56" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
                                 @for ($g = 0; $g < $groups; $g++)
                                     @foreach ([8, 21, 34, 47] as $x)
                                         <path pathLength="1" class="ps-mark" style="--m: {{ $n++ }}" d="M{{ $g * 66 + $x }} 6 V50"/>

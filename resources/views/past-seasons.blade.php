@@ -83,14 +83,12 @@
             </div>
 
             <div class="ps-board mx-auto max-w-5xl overflow-hidden rounded-[2rem] bg-[#17120E] text-base-100 shadow-[0_30px_60px_-30px_rgb(31_27_22_/_.55)]" data-board data-aos="fade-up">
-                <div class="hidden grid-cols-[3.5rem_minmax(0,1.3fr)_minmax(0,1.5fr)_5.5rem] items-center gap-4 border-b border-white/10 px-6 py-4 text-[11px] font-bold uppercase tracking-[0.16em] text-base-100/50 md:grid">
-                    <span>#</span><span>Company</span><span>Tally</span><span class="text-center">Total</span>
+                <div class="hidden grid-cols-[minmax(0,1.3fr)_minmax(0,1.5fr)_5.5rem] items-center gap-4 border-b border-white/10 px-6 py-4 text-[11px] font-bold uppercase tracking-[0.16em] text-base-100/50 md:grid">
+                    <span>Company</span><span>Tally</span><span class="text-center">Total</span>
                 </div>
 
                 @foreach ($board as $i => $row)
-                    <div class="ps-row grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 border-b border-white/[.07] px-4 py-4 last:border-b-0 sm:px-6 md:grid-cols-[3.5rem_minmax(0,1.3fr)_minmax(0,1.5fr)_5.5rem]" style="--i: {{ $i }}">
-                        <span class="font-heading text-2xl text-primary sm:text-3xl">{{ $i + 1 }}</span>
-
+                    <div class="ps-row grid grid-cols-[minmax(0,1fr)_auto_2rem] items-center gap-x-3 border-b border-white/[.07] px-4 py-4 last:border-b-0 sm:px-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1.5fr)_5.5rem]" style="--i: {{ $i }}">
                         <div class="flex min-w-0 items-center gap-3">
                             <span class="grid h-11 w-20 shrink-0 place-items-center rounded-xl px-2 sm:h-12 sm:w-24 {{ $row['dark'] ? 'bg-[#1F2A44]' : 'bg-[#FBFAF6]' }}">
                                 <img src="{{ $row['logo'] }}" alt="" class="max-h-8 w-auto max-w-full object-contain sm:max-h-9" loading="lazy">
@@ -98,13 +96,13 @@
                             <span class="min-w-0 font-heading text-lg leading-tight sm:text-xl">{{ $row['team'] }}</span>
                         </div>
 
-                        <span class="order-last col-span-2 col-start-2 -mt-1 flex items-center md:order-none md:col-span-1 md:col-start-auto md:mt-0" aria-hidden="true">
+                        <span class="flex items-center" aria-hidden="true">
                             @php
                                 $groups = intdiv($row['total'], 5);
                                 $rest = $row['total'] % 5;
                                 $n = 0;
                             @endphp
-                            <svg class="ps-tally h-6 w-full max-w-[17rem] sm:h-8 md:h-12" preserveAspectRatio="xMinYMid meet" viewBox="0 0 {{ max(1, $groups) * 66 + ($rest ? $rest * 13 + 8 : 0) + 4 }} 56" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+                            <svg class="ps-tally h-7 w-auto max-w-full sm:h-9 md:h-12" viewBox="0 0 {{ $groups * 66 + ($rest ? $rest * 13 + 8 : 0) + 4 }} 56" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
                                 @for ($g = 0; $g < $groups; $g++)
                                     @foreach ([8, 21, 34, 47] as $x)
                                         <path pathLength="1" class="ps-mark" style="--m: {{ $n++ }}" d="M{{ $g * 66 + $x }} 6 V50"/>
@@ -117,7 +115,7 @@
                             </svg>
                         </span>
 
-                        <span class="text-center font-heading text-4xl leading-none sm:text-5xl md:text-center">
+                        <span class="text-right font-heading text-4xl leading-none sm:text-5xl md:text-center">
                             <span data-count="{{ $row['total'] }}">{{ $row['total'] }}</span>
                         </span>
                     </div>
